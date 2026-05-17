@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="ISO-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias</title>
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/bootstrap-icons/font/bootstrap-icons.css}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <a class="navbar-brand" href="#">TripApp</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Menu 1</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Menu 2</a>
+            </li>          
+          </ul>  
+          <a class="btn btn-primary" href="#">Ingresar</a>&nbsp;
+          <a class="btn btn-primary" href="#">Registrarse</a>
+        </div>
+      </nav>
+    </header>    
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">Listado de Categorias</h4>
+
+    <a th:href="@{/categorias/create}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Nuevo
+    </a>
+
+    <!-- Mensaje flash -->
+    <div th:if="${msg != null}" class="alert alert-success">
+        <span th:text="${msg}"></span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-striped mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th class="text-center">Editar/Eliminar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="categoria : ${categorias}">
+                        <td th:text="${categoria.nombre}"></td>
+                        <td th:text="${categoria.description}"></td>
+                        
+
+                        
+                        <td class="text-center">
+
+                            <!-- Editar -->
+                            <a th:href="@{/categorias/edit/{id}(id=${categoria.id})}" 
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+
+                            <!-- Eliminar -->
+                            <a th:href="@{/categorias/delete/{id}(id=${categoria.id})}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Seguro que deseas eliminar este registro?');">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </a>
+
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+    
+</body>
+</html>
